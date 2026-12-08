@@ -10,10 +10,12 @@ import com.example.higherlower.model.GameModel
 import android.os.CountDownTimer
 import android.view.View
 import android.util.Log
+import com.example.higherlower.model.FirebaseModel
 
 class GameActivity : AppCompatActivity() {
 
     private val model = GameModel()
+    private var firebaseModel: FirebaseModel = FirebaseModel()
 
     private lateinit var numberText: TextView
     private lateinit var scoreText: TextView
@@ -174,6 +176,8 @@ class GameActivity : AppCompatActivity() {
 
         val result = model.getGameResult()
         Log.d("GameResult", result.toString())
+
+        firebaseModel.saveGameResult(result)
     }
 
     // cleanup timer when gameplay activity destroyed

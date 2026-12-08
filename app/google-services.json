@@ -1,0 +1,30 @@
+{
+  "project_info": {
+    "project_number": "646139025133",
+    "firebase_url": "https://higherlower-3e6b6-default-rtdb.firebaseio.com",
+    "project_id": "higherlower-3e6b6",
+    "storage_bucket": "higherlower-3e6b6.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:646139025133:android:ccb0ddabd9a277cb375ee4",
+        "android_client_info": {
+          "package_name": "com.example.higherlower"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAKTtSHbx-a5nD13DQ7gZYx1xuqMMQL3iM"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
