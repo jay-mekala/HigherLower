@@ -28,6 +28,11 @@
             android:name=".controller.LeaderboardActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
+        <!-- PERSON 3 INTEGRATION: settings screen -->
+        <activity
+            android:name=".controller.SettingsActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
     </application>
 
 </manifest>
