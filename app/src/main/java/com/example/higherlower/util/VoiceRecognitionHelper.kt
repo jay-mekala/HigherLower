@@ -7,7 +7,7 @@ import android.speech.RecognitionListener
 import android.speech.RecognizerIntent
 import android.speech.SpeechRecognizer
 
-// Listens for the player saying "higher" or "lower" (Person 3).
+// Listens for the player saying "higher" or "lower"
 // This class only turns speech into true/false. It has NO game logic:
 // GameActivity decides what to do with the guess.
 //
