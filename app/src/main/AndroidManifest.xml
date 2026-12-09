@@ -2,6 +2,17 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">
 
+    <!-- PERSON 3 INTEGRATION: microphone access for voice guesses -->
+    <uses-permission android:name="android.permission.RECORD_AUDIO" />
+
+    <!-- PERSON 3 INTEGRATION: on Android 11+ apps can't see other apps' services unless they
+         declare them here. Without this, SpeechRecognizer.isRecognitionAvailable() returns false. -->
+    <queries>
+        <intent>
+            <action android:name="android.speech.RecognitionService" />
+        </intent>
+    </queries>
+
     <application
         android:allowBackup="true"
         android:dataExtractionRules="@xml/data_extraction_rules"
@@ -26,6 +37,11 @@
         </activity>
         <activity
             android:name=".controller.LeaderboardActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+        <!-- PERSON 3 INTEGRATION: settings screen -->
+        <activity
+            android:name=".controller.SettingsActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
     </application>
