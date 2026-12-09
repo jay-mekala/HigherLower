@@ -12,8 +12,6 @@ import com.example.higherlower.R
 import com.example.higherlower.model.GameSettings
 import com.example.higherlower.model.SettingsModel
 
-// Controller for the settings screen (Person 3).
-// Reads and writes settings only through SettingsModel, never SharedPreferences directly.
 class SettingsActivity : AppCompatActivity() {
 
     private lateinit var settingsModel: SettingsModel

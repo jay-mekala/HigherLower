@@ -1,19 +1,127 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
-    xmlns:tools="http://schemas.android.com/tools"
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    tools:context=".MainActivity">
+    android:fillViewport="true"
+    android:background="#000">
 
-    <TextView
-        android:layout_width="wrap_content"
+    <!-- fitting all elements on page -->
+    <LinearLayout
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="Testing"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent" />
+        android:orientation="vertical"
+        android:gravity="center_horizontal"
+        android:padding="24dp">
 
-</androidx.constraintlayout.widget.ConstraintLayout>
+        <!-- title -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Higher or Lower"
+            android:textSize="40sp"
+            android:textColor="#FFFFFF" />
+
+        <!-- subtitle -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:text="Take your best guess!"
+            android:textSize="18sp"
+            android:textColor="#AAAAAA" />
+
+        <!-- higher lower logo -->
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="24dp"
+            android:orientation="horizontal"
+            android:gravity="center">
+
+            <!-- up arrow -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="↑"
+                android:textSize="100sp"
+                android:textStyle="bold"
+                android:textColor="#15803D" />
+
+            <!-- down arrow -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="24dp"
+                android:text="↓"
+                android:textSize="100sp"
+                android:textStyle="bold"
+                android:textColor="#B91C1C" />
+
+        </LinearLayout>
+
+        <!-- game mode selection -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="24dp"
+            android:text="Select a Game Mode:"
+            android:textSize="20sp"
+            android:textColor="#FFFFFF" />
+
+        <!-- classic mode -->
+        <Button
+            android:id="@+id/classicButton"
+            android:layout_width="match_parent"
+            android:layout_height="64dp"
+            android:layout_marginTop="16dp"
+            android:backgroundTint="#15803D"
+            android:text="Classic Mode"
+            android:textSize="20sp"
+            android:textColor="#FFFFFF" />
+
+        <!-- timed mode -->
+        <Button
+            android:id="@+id/timedButton"
+            android:layout_width="match_parent"
+            android:layout_height="64dp"
+            android:layout_marginTop="12dp"
+            android:backgroundTint="#B91C1C"
+            android:text="Timed Mode"
+            android:textSize="20sp"
+            android:textColor="#FFFFFF" />
+
+        <!-- leaderboard -->
+        <Button
+            android:id="@+id/leaderboardButton"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="32dp"
+            android:backgroundTint="#30445E"
+            android:text="Leaderboard"
+            android:textSize="18sp"
+            android:textColor="#FFFFFF" />
+
+        <!-- settings -->
+        <Button
+            android:id="@+id/settingsButton"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:backgroundTint="#30445E"
+            android:text="Settings"
+            android:textSize="18sp"
+            android:textColor="#FFFFFF" />
+
+        <!-- ad -->
+        <LinearLayout
+            android:id="@+id/ad_view"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="24dp"
+            android:orientation="horizontal"
+            android:gravity="center" />
+
+    </LinearLayout>
+
+</ScrollView>

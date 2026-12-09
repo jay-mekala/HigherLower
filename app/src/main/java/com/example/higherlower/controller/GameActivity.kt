@@ -1,5 +1,6 @@
 package com.example.higherlower.controller
 
+import android.content.Intent
 import android.os.Bundle
 import android.widget.Button
 import android.widget.ProgressBar
@@ -11,7 +12,7 @@ import android.os.CountDownTimer
 import android.view.View
 import android.util.Log
 import com.example.higherlower.model.FirebaseModel
-// PERSON 3 INTEGRATION: imports for settings and voice recognition
+import com.example.higherlower.model.Constants
 import android.Manifest
 import android.content.pm.PackageManager
 import androidx.activity.result.contract.ActivityResultContracts
@@ -25,11 +26,10 @@ class GameActivity : AppCompatActivity() {
     private val model = GameModel()
     private var firebaseModel: FirebaseModel = FirebaseModel()
 
-    // PERSON 3 INTEGRATION: saved settings (username + time limit) and the voice helper
+    // Saved settings (username + time limit) and voice helper
     private lateinit var settings: GameSettings
     private var voiceHelper: VoiceRecognitionHelper? = null
 
-    // PERSON 3 INTEGRATION: asks the user for microphone permission.
     // If they allow it, start listening; if not, explain why voice won't work.
     private val micPermissionLauncher =
         registerForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
@@ -82,7 +82,7 @@ class GameActivity : AppCompatActivity() {
         // Get the selected game mode
         val mode = intent.getStringExtra("GAME_MODE") ?: "classic"
 
-        // PERSON 3 INTEGRATION: use the saved time limit instead of a hardcoded 10
+        // use saved time limit
         settings = SettingsModel(this).loadSettings()
         model.startGame(mode, settings.timeLimit)
 
@@ -108,7 +108,7 @@ class GameActivity : AppCompatActivity() {
             handleGuess(false)
         }
 
-        // PERSON 3 INTEGRATION: voice guesses are only offered in Classic Mode
+        // voice guesses are only offered in classic mode
         if (model.getGameMode() == "timed") {
             voiceButton.visibility = View.GONE
         } else {
@@ -132,7 +132,7 @@ class GameActivity : AppCompatActivity() {
         }
     }
 
-    // PERSON 3 INTEGRATION: mic button pressed, check permission first, then listen
+    // mic button pressed, check permission first, then listen
     private fun onVoiceButtonPressed() {
         if (model.isGameOver()) {
             return
@@ -240,11 +240,22 @@ class GameActivity : AppCompatActivity() {
         lowerButton.isEnabled = false
         voiceButton.isEnabled = false
 
-        // PERSON 3 INTEGRATION: save the result under the player's saved username
+        // save the result under the player's saved username
         val result = model.getGameResult(settings.playerName)
         Log.d("GameResult", result.toString())
 
         firebaseModel.saveGameResult(result)
+
+        // send results to ResultsActivity
+        val intent = Intent(this, ResultsActivity::class.java)
+
+        intent.putExtra(Constants.SCORE, result.score)
+        intent.putExtra(Constants.CORRECT_GUESSES, result.correctGuesses)
+        intent.putExtra(Constants.LONGEST_STREAK, result.longestStreak)
+        intent.putExtra(Constants.GAME_MODE, result.gameMode)
+
+        startActivity(intent)
+        finish()
     }
 
     // cleanup timer when gameplay activity destroyed
