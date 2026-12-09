@@ -24,7 +24,7 @@
         android:theme="@style/Theme.HigherLower">
         <activity
             android:name=".controller.GameActivity"
-            android:exported="true" />
+            android:exported="false" />
         <activity
             android:name=".MainActivity"
             android:exported="true"
