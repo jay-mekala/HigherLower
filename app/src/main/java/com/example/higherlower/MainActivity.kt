@@ -12,7 +12,6 @@ import com.example.higherlower.model.Constants
 import com.example.higherlower.controller.GameActivity
 import com.example.higherlower.controller.LeaderboardActivity
 import com.example.higherlower.controller.SettingsActivity
-import com.example.higherlower.controller.ResultsActivity
 import android.widget.LinearLayout
 import com.google.android.gms.ads.AdView
 import com.google.android.gms.ads.AdSize

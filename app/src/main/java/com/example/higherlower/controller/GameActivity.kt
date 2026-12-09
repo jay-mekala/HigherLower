@@ -80,7 +80,7 @@ class GameActivity : AppCompatActivity() {
         timerProgressBar = findViewById(R.id.timerProgressBar)
 
         // get the selected game mode
-        val mode = intent.getStringExtra("GAME_MODE") ?: "classic"
+        val mode = intent.getStringExtra(Constants.GAME_MODE) ?: Constants.CLASSIC
 
         // use saved time limit
         settings = SettingsModel(this).loadSettings()
@@ -142,14 +142,14 @@ class GameActivity : AppCompatActivity() {
         if (permission == PackageManager.PERMISSION_GRANTED) {
             startVoiceListening()
         } else {
-            // shows the system "Allow microphone?" dialog; the answer goes to micPermissionLauncher
+            // shows the system "Allow microphone?" dialog, the answer goes to micPermissionLauncher
             micPermissionLauncher.launch(Manifest.permission.RECORD_AUDIO)
         }
     }
 
     // start listening for "higher" or "lower"
     private fun startVoiceListening() {
-        feedbackText.text = "Listening... say 'higher' or 'lower'"
+        feedbackText.text = "Listening, say 'higher' or 'lower'"
         voiceHelper?.startListening()
     }
 

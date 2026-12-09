@@ -44,7 +44,6 @@ class SettingsActivity : AppCompatActivity() {
 
         usernameEditText.setText(settings.playerName)
 
-        // TODO: switch to Constants.TIMED once Person 4 adds Constants.kt
         if (settings.preferredMode == "timed") {
             timedRadioButton.isChecked = true
         } else {
