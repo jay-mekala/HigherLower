@@ -47,7 +47,7 @@ class SettingsModel(context: Context) {
         editor.commit()
     }
 
-    // convenience getters (suggested in the project spec)
+    // convenience getters
     fun getUsername(): String {
         return loadSettings().playerName
     }
@@ -75,8 +75,6 @@ class SettingsModel(context: Context) {
         private const val KEY_PLAYER_NAME = "player_name"
         private const val KEY_PREFERRED_MODE = "preferred_mode"
         private const val KEY_TIME_LIMIT = "time_limit"
-
-        // TODO: switch to Constants.CLASSIC / Constants.TIMED once Person 4 adds Constants.kt
         private const val MODE_CLASSIC = "classic"
         private const val MODE_TIMED = "timed"
 

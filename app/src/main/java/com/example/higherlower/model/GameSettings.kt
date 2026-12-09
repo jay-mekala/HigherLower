@@ -1,7 +1,7 @@
 package com.example.higherlower.model
 
-// the player's saved preferences (owned by Person 3)
-// these defaults are used the first time the app runs, before anything is saved
+// the player's saved preferences
+// these defaults are used first time app runs before anything is saved
 data class GameSettings(
     // username shown on the leaderboard
     val playerName: String = "Player",

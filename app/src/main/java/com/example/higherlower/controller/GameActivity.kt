@@ -261,7 +261,7 @@ class GameActivity : AppCompatActivity() {
     // cleanup timer when gameplay activity destroyed
     override fun onDestroy() {
         timer?.cancel()
-        // PERSON 3 INTEGRATION: release the speech recognizer
+        // release the speech recognizer
         voiceHelper?.destroy()
         super.onDestroy()
     }
