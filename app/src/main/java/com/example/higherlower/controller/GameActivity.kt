@@ -1,5 +1,6 @@
 package com.example.higherlower.controller
 
+import android.content.Intent
 import android.os.Bundle
 import android.widget.Button
 import android.widget.ProgressBar
@@ -11,6 +12,7 @@ import android.os.CountDownTimer
 import android.view.View
 import android.util.Log
 import com.example.higherlower.model.FirebaseModel
+import com.example.higherlower.model.Constants
 
 class GameActivity : AppCompatActivity() {
 
@@ -178,6 +180,17 @@ class GameActivity : AppCompatActivity() {
         Log.d("GameResult", result.toString())
 
         firebaseModel.saveGameResult(result)
+
+        // send results to ResultsActivity
+        val intent = Intent(this, ResultsActivity::class.java)
+
+        intent.putExtra(Constants.SCORE, result.score)
+        intent.putExtra(Constants.CORRECT_GUESSES, result.correctGuesses)
+        intent.putExtra(Constants.LONGEST_STREAK, result.longestStreak)
+        intent.putExtra(Constants.GAME_MODE, result.gameMode)
+
+        startActivity(intent)
+        finish()
     }
 
     // cleanup timer when gameplay activity destroyed

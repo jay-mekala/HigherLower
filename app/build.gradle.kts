@@ -42,4 +42,5 @@ dependencies {
     androidTestImplementation(libs.androidx.espresso.core)
     androidTestImplementation(libs.androidx.junit)
     implementation("com.google.firebase:firebase-database:22.0.1")
+    implementation("com.google.android.gms:play-services-ads:25.1.0")
 }

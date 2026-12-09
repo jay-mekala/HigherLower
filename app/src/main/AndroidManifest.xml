@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">
-
+    <uses-permission android:name="android.permission.INTERNET" />
     <application
         android:allowBackup="true"
         android:dataExtractionRules="@xml/data_extraction_rules"
@@ -15,10 +15,10 @@
             android:name=".controller.GameActivity"
             android:exported="false" />
         <activity
-            android:name=".controller.LeaderboardActivity"
+            android:name=".controller.SettingsActivity"
             android:exported="false" />
         <activity
-            android:name=".controller.SettingsActivity"
+            android:name=".controller.ResultsActivity"
             android:exported="false" />
         <activity
             android:name=".MainActivity"
@@ -34,6 +34,9 @@
             android:name=".controller.LeaderboardActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
+        <meta-data
+            android:name="com.google.android.gms.ads.APPLICATION_ID"
+            android:value="ca-app-pub-3940256099942544~3347511713" />
     </application>
 
 </manifest>
