@@ -15,6 +15,12 @@
             android:name=".controller.GameActivity"
             android:exported="false" />
         <activity
+            android:name=".controller.LeaderboardActivity"
+            android:exported="false" />
+        <activity
+            android:name=".controller.SettingsActivity"
+            android:exported="false" />
+        <activity
             android:name=".MainActivity"
             android:exported="true"
             android:windowSoftInputMode="adjustResize">
