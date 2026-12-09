@@ -88,6 +88,7 @@ class ResultsActivity : AppCompatActivity() {
         leaderboardButton.setOnClickListener {
             val intent = Intent(this, LeaderboardActivity::class.java)
             startActivity(intent)
+            finish()
         }
 
         // share score

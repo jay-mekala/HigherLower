@@ -21,6 +21,7 @@ class LeaderboardActivity : AppCompatActivity() {
     private lateinit var timedButton: Button
     private lateinit var lowerTimeButton: Button
     private lateinit var higherTimeButton: Button
+    private lateinit var homeButton: Button
     private lateinit var grid: GridLayout
     // 11 rows x 4 columns: a header row, then one row per player
     private lateinit var cells: Array<Array<TextView>>
@@ -45,6 +46,7 @@ class LeaderboardActivity : AppCompatActivity() {
         timedButton = findViewById(R.id.timedButton)
         lowerTimeButton = findViewById(R.id.lowerTimeButton)
         higherTimeButton = findViewById(R.id.higherTimeButton)
+        homeButton = findViewById(R.id.homeButton)
         grid = findViewById(R.id.leaderboardGrid)
 
         // create the TextViews and add them to the grid, row by row
@@ -83,6 +85,11 @@ class LeaderboardActivity : AppCompatActivity() {
                 timeLimit++
                 updateView()
             }
+        }
+
+        // go back to the main menu
+        homeButton.setOnClickListener {
+            finish()
         }
 
         firebaseModel = FirebaseModel()

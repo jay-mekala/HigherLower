@@ -83,4 +83,15 @@
         android:columnCount="4"
         android:useDefaultMargins="true" />
 
+    <Button
+        android:id="@+id/homeButton"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_below="@id/leaderboardGrid"
+        android:layout_centerHorizontal="true"
+        android:layout_marginTop="20dp"
+        android:backgroundTint="#B91C1C"
+        android:textColor="#FFFFFF"
+        android:text="Home" />
+
 </RelativeLayout>
