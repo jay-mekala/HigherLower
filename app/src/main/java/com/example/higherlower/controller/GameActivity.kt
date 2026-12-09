@@ -26,11 +26,11 @@ class GameActivity : AppCompatActivity() {
     private val model = GameModel()
     private var firebaseModel: FirebaseModel = FirebaseModel()
 
-    // Saved settings (username + time limit) and voice helper
+    // saved settings (username + time limit) and voice helper
     private lateinit var settings: GameSettings
     private var voiceHelper: VoiceRecognitionHelper? = null
 
-    // If they allow it, start listening; if not, explain why voice won't work.
+    // if they allow it, start listening; if not, explain why voice won't work.
     private val micPermissionLauncher =
         registerForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
             if (granted) {
@@ -79,14 +79,14 @@ class GameActivity : AppCompatActivity() {
         timerText = findViewById(R.id.timerText)
         timerProgressBar = findViewById(R.id.timerProgressBar)
 
-        // Get the selected game mode
+        // get the selected game mode
         val mode = intent.getStringExtra("GAME_MODE") ?: "classic"
 
         // use saved time limit
         settings = SettingsModel(this).loadSettings()
         model.startGame(mode, settings.timeLimit)
 
-        // Set up timed mode
+        // set up timed mode
         if (model.getGameMode() == "timed") {
             modeText.text = "Timed Mode"
             timerText.visibility = View.VISIBLE
@@ -147,7 +147,7 @@ class GameActivity : AppCompatActivity() {
         }
     }
 
-    // PERSON 3 INTEGRATION: start listening for "higher" or "lower"
+    // start listening for "higher" or "lower"
     private fun startVoiceListening() {
         feedbackText.text = "Listening... say 'higher' or 'lower'"
         voiceHelper?.startListening()
@@ -234,7 +234,7 @@ class GameActivity : AppCompatActivity() {
     private fun endGame() {
         timer?.cancel()
 
-        feedbackText.text = "Game Over. Your Final Score is: ${model.getScore()}"
+        feedbackText.text = "Game Over. Score: ${model.getScore()}"
 
         higherButton.isEnabled = false
         lowerButton.isEnabled = false

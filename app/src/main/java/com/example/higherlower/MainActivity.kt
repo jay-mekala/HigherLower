@@ -113,7 +113,7 @@ class MainActivity : AppCompatActivity() {
     // start the selected game mode
     private fun startGameMode(gameMode : String) {
         val intent = Intent(this, GameActivity::class.java)
-        intent.putExtra(Constants.GAME_MODE, mode)
+        intent.putExtra(Constants.GAME_MODE, gameMode)
         startActivity(intent)
     }
 }
