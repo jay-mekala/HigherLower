@@ -1,6 +1,6 @@
 package com.example.higherlower.model
     object Constants {
-        // shared constants for gamemodes snd game information
+        // shared constants for gamemodes and game information
         const val CLASSIC = "classic"
         const val TIMED = "timed"
 

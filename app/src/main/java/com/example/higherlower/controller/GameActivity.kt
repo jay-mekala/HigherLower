@@ -249,6 +249,7 @@ class GameActivity : AppCompatActivity() {
         // send results to ResultsActivity
         val intent = Intent(this, ResultsActivity::class.java)
 
+        //
         intent.putExtra(Constants.SCORE, result.score)
         intent.putExtra(Constants.CORRECT_GUESSES, result.correctGuesses)
         intent.putExtra(Constants.LONGEST_STREAK, result.longestStreak)

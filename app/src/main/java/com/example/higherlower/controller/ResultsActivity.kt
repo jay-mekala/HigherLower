@@ -33,7 +33,7 @@ class ResultsActivity : AppCompatActivity() {
             insets
         }
 
-        // instantiate buttons from activity_results
+        // instantiate text from activity_results
         modeText = findViewById(R.id.modeText)
         finalScoreText = findViewById(R.id.finalScoreText)
         correctGuessesText = findViewById(R.id.correctGuessesText)
@@ -57,6 +57,7 @@ class ResultsActivity : AppCompatActivity() {
         correctGuessesText.text = correctGuesses.toString()
         longestStreakText.text = longestStreak.toString()
 
+        // changing mode text on results screen to the selected mode
         if (gameMode == Constants.TIMED) {
             modeText.text = "Timed Mode"
         } else {
@@ -72,8 +73,6 @@ class ResultsActivity : AppCompatActivity() {
             } else {
                 uploadStatusText.text = "Could not upload score."
             }
-        } else {
-            uploadStatusText.text = "Score upload unavailable"
         }
 
         // for starting a new game in the same mode
@@ -95,7 +94,7 @@ class ResultsActivity : AppCompatActivity() {
         shareButton.setOnClickListener {
             val message = "I scored $score points in HighLow " +
                     "with a streak of $longestStreak! " +
-                    "Can you beat my score?"
+                    "Try and beat my score!"
 
             val intent = Intent(Intent.ACTION_SEND)
             intent.type = "text/plain"
