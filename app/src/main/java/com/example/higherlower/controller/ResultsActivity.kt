@@ -32,7 +32,7 @@ class ResultsActivity : AppCompatActivity() {
             insets
         }
 
-        // instantiate text from activity_results
+        // instantiate text from activity_results xml
         modeText = findViewById(R.id.modeText)
         finalScoreText = findViewById(R.id.finalScoreText)
         correctGuessesText = findViewById(R.id.correctGuessesText)
@@ -55,7 +55,7 @@ class ResultsActivity : AppCompatActivity() {
         correctGuessesText.text = correctGuesses.toString()
         longestStreakText.text = longestStreak.toString()
 
-        // changing mode text on results screen to the selected mode
+        // changing mode text on results screen depending on selected mode
         if (gameMode == Constants.TIMED) {
             modeText.text = "Timed Mode"
         } else {

@@ -1,6 +1,5 @@
 package com.example.higherlower
 
-import android.R.attr.mode
 import android.os.Bundle
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
