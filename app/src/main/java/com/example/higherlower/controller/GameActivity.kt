@@ -249,7 +249,7 @@ class GameActivity : AppCompatActivity() {
         // send results to ResultsActivity
         val intent = Intent(this, ResultsActivity::class.java)
 
-        //
+        // passing persistent data like score, longest streak, etc. to results screen to use
         intent.putExtra(Constants.SCORE, result.score)
         intent.putExtra(Constants.CORRECT_GUESSES, result.correctGuesses)
         intent.putExtra(Constants.LONGEST_STREAK, result.longestStreak)

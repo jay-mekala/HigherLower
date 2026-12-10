@@ -3,9 +3,9 @@ package com.example.higherlower.model
 import android.content.Context
 import android.content.SharedPreferences
 
-// Model for the player's local settings.
-// All reads and writes of SharedPreferences go through this class,
-// so activities never touch SharedPreferences directly (MVC).
+// player's local settings
+// all reads and writes of SharedPreferences go through this class, so activities don't touch
+// SharedPreferences directly
 class SettingsModel(context: Context) {
 
     private val prefs: SharedPreferences =

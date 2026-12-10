@@ -20,31 +20,31 @@
         android:roundIcon="@mipmap/ic_launcher_round"
         android:supportsRtl="true"
         android:theme="@style/Theme.HigherLower">
+        <!-- game screen (playing) -->
         <activity
             android:name=".controller.GameActivity"
             android:exported="false" />
+        <!-- results screen -->
         <activity
             android:name=".controller.ResultsActivity"
             android:exported="false" />
-        <activity
-            android:name=".MainActivity"
-            android:exported="true"
-            android:windowSoftInputMode="adjustResize">
-            <intent-filter>
-                <action android:name="android.intent.action.MAIN" />
-
-                <category android:name="android.intent.category.LAUNCHER" />
-            </intent-filter>
-        </activity>
+        <!-- leaderboard screen -->
         <activity
             android:name=".controller.LeaderboardActivity"
-            android:exported="false"
-            android:windowSoftInputMode="adjustResize" />
-        <!-- settings screen -->
+            android:exported="false" />
+        <!-- settings screen, include adjustResize for typing username -->
         <activity
             android:name=".controller.SettingsActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name=".MainActivity"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
         <!-- ad -->
         <meta-data
             android:name="com.google.android.gms.ads.APPLICATION_ID"

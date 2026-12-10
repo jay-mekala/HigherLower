@@ -20,7 +20,7 @@
             android:layout_height="wrap_content"
             android:text="Game Over!"
             android:textSize="40sp"
-            android:textColor="#FFFFFF" />
+            android:textColor="#B91C1C" />
 
         <!-- game mode -->
         <TextView
@@ -109,17 +109,6 @@
                 android:textColor="#FFFFFF" />
 
         </LinearLayout>
-
-        <!-- firebase upload status -->
-        <TextView
-            android:id="@+id/uploadStatusText"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="16dp"
-            android:gravity="center"
-            android:text="Score upload status unavailable"
-            android:textSize="16sp"
-            android:textColor="#AAAAAA" />
 
         <!-- play again button -->
         <Button

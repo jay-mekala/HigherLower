@@ -16,7 +16,6 @@ class ResultsActivity : AppCompatActivity() {
     private lateinit var finalScoreText: TextView
     private lateinit var correctGuessesText: TextView
     private lateinit var longestStreakText: TextView
-    private lateinit var uploadStatusText: TextView
 
     private lateinit var playAgainButton: Button
     private lateinit var leaderboardButton: Button
@@ -38,7 +37,6 @@ class ResultsActivity : AppCompatActivity() {
         finalScoreText = findViewById(R.id.finalScoreText)
         correctGuessesText = findViewById(R.id.correctGuessesText)
         longestStreakText = findViewById(R.id.longestStreakText)
-        uploadStatusText = findViewById(R.id.uploadStatusText)
 
         // instantiate buttons
         playAgainButton = findViewById(R.id.playAgainButton)
@@ -46,11 +44,11 @@ class ResultsActivity : AppCompatActivity() {
         shareButton = findViewById(R.id.shareButton)
         homeButton = findViewById(R.id.homeButton)
 
-        // get results from the game
+        // get results from the game using get from constants passed across file
         val score = intent.getIntExtra(Constants.SCORE, 0)
         val correctGuesses = intent.getIntExtra(Constants.CORRECT_GUESSES, 0)
         val longestStreak = intent.getIntExtra(Constants.LONGEST_STREAK, 0)
-        val gameMode = intent.getStringExtra(Constants.GAME_MODE) ?: Constants.CLASSIC
+        val gameMode = intent.getStringExtra(Constants.GAME_MODE)
 
         // show game results
         finalScoreText.text = score.toString()
@@ -62,17 +60,6 @@ class ResultsActivity : AppCompatActivity() {
             modeText.text = "Timed Mode"
         } else {
             modeText.text = "Classic Mode"
-        }
-
-        // firebase upload status
-        if (intent.hasExtra(Constants.UPLOAD_SUCCESS)) {
-            val uploadSuccess = intent.getBooleanExtra(Constants.UPLOAD_SUCCESS, false)
-
-            if (uploadSuccess) {
-                uploadStatusText.text = "Score uploaded successfully!"
-            } else {
-                uploadStatusText.text = "Could not upload score."
-            }
         }
 
         // for starting a new game in the same mode
